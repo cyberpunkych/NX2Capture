@@ -1,0 +1,3 @@
+# Allow the local user session to open the NX2Capture USB gadget.
+# VID:PID 057e:4e58 appears only while NX2Capture-Vulkan has started usbComms.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="057e", ATTR{idProduct}=="4e58", MODE="0660", GROUP="plugdev", TAG+="uaccess"
